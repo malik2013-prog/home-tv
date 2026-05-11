@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>НАШ ТВ - СЕМЕЙНЫЙ КИНОЗАЛ</title>
+    <style>
+        /* ВЕСЬ ДИЗАЙН И СТИЛИ ТУТ */
+        body { background: #000; color: white; font-family: 'Segoe UI', sans-serif; margin: 0; padding: 10px; display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
+        h1 { text-align: center; color: #00aaff; font-size: 22px; margin: 10px 0; text-transform: uppercase; letter-spacing: 1px; }
+        
+        /* Контейнер для плеера */
+        #screen { flex: 2; background: #050505; position: relative; border-radius: 15px; border: 2px solid #222; overflow: hidden; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 20px rgba(0,170,255,0.1); }
+        
+        /* Список кнопок */
+        #playlist { flex: 1.2; overflow-y: auto; background: #0a0a0a; margin-top: 15px; padding: 10px; border-radius: 15px; border: 1px solid #1a1a1a; }
+        
+        /* Кнопки как в настоящем приложении */
+        button { background: #151515; color: #ccc; border: 1px solid #222; padding: 18px; margin-bottom: 10px; width: 100%; border-radius: 12px; font-size: 17px; text-align: left; transition: 0.2s; cursor: pointer; }
+        button:hover { background: #00aaff; color: white; transform: scale(1.01); }
+        button:active { background: #0088cc; }
+
+        /* Элементы плеера */
+        iframe, video { width: 100%; height: 100%; border: none; position: absolute; top: 0; left: 0; z-index: 10; background: #000; }
+        .logo { position: absolute; top: 15px; right: 15px; background: rgba(0, 170, 255, 0.2); color: #00aaff; padding: 6px 12px; border: 2px solid #00aaff; border-radius: 6px; z-index: 100; font-weight: bold; font-size: 14px; pointer-events: none; text-shadow: 0 0 5px #00aaff; }
+        
+        /* Спиннер загрузки */
+        .loader { border: 4px solid #111; border-top: 4px solid #00aaff; border-radius: 50%; width: 45px; height: 45px; animation: spin 1s linear infinite; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        /* Адаптация для ТВ (широкий экран) */
+        @media (min-width: 900px) {
+            body { flex-direction: row; padding: 20px; gap: 20px; }
+            #screen { flex: 3; height: 85vh; }
+            #playlist { flex: 1; height: 85vh; margin-top: 0; }
+            h1 { position: absolute; bottom: 20px; left: 20px; font-size: 18px; }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🎞️ СЕМЕЙНЫЙ КИНОТЕАТР</h1>
+
+    <div id="screen">
+        <div class="logo">НАШ ТВ</div>
+        <div id="loading-box" style="text-align: center; color: #444;">
+            <div id="spinner" style="display: none;" class="loader"></div>
+            <p id="msg">Выберите фильм, чтобы начать трансляцию</p>
+        </div>
+    </div>
+
+    <div id="playlist">
+        <!-- ТУТ ТВОИ ФИЛЬМЫ -->
+        <button onclick="play('https://vk.com')">🍿 Американский Психопат</button>
+        <button onclick="play('https://mp.lordfilm135.ru/mult/41076-neujazvimyj-2021.html')">🦸‍♂️ Неуязвимый (1 серия)</button>
+        <button onclick="play('https://zencdn.net')">🌊 Тест: Океан (MP4)</button>
+    </div>
+
+    <script>
+        /* ВСЯ ЛОГИКА ТУТ */
+        function play(url) {
+            const screen = document.getElementById('screen');
+            const msg = document.getElementById('msg');
+            const spinner = document.getElementById('spinner');
+
+            // Показываем загрузку
+            msg.innerText = "Подключаемся к серверу...";
+            spinner.style.display = "block";
+            spinner.style.margin = "0 auto 10px";
+
+            // Небольшая пауза для красоты анимации
+            setTimeout(() => {
+                if (url.includes('.mp4')) {
+                    // Плеер для прямых файлов
+                    screen.innerHTML = `
+                        <div class="logo">НАШ ТВ</div>
+                        <video src="${url}" controls autoplay playsinline style="width:100%;height:100%;"></video>`;
+                } else {
+                    // Плеер для ВК и LordFilm (с защитой от блокировок)
+                    screen.innerHTML = `
+                        <div class="logo">НАШ ТВ</div>
+                        <iframe src="${url}" 
+                            allow="autoplay; fullscreen; encrypted-media; picture-in-picture" 
+                            sandbox="allow-forms allow-scripts allow-pointer-lock allow-same-origin allow-top-navigation"
+                            frameborder="0" allowfullscreen>
+                        </iframe>`;
+                }
+            }, 600);
+        }
+    </script>
+
+</body>
+</html>
